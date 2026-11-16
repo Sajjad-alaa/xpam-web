@@ -88,12 +88,21 @@ export default {
             }
           },
           actions: {
-            width: '130px',
+            width: '170px',
             formatterArgs: {
               hasUpdate: false,
               hasDelete: false,
               hasClone: false,
               extraActions: [
+                {
+                  title: this.$t('Servers'),
+                  name: 'servers',
+                  type: 'primary',
+                  can: true,
+                  callback: ({ row }) => {
+                    this.$router.push({ name: 'RunResults', params: { id: row.id } })
+                  }
+                },
                 {
                   title: this.$t('Output'),
                   name: 'logging',

@@ -8,17 +8,21 @@
 import { TabPage } from '@/layout/components'
 import Adhoc from '@/views/ops/Template/Adhoc'
 import Playbook from '@/views/ops/Template/Playbook'
+import Script from '@/views/ops/Script/ScriptList.vue'
 
 export default {
   name: 'Index',
   components: {
     TabPage,
     Adhoc,
-    Playbook
+    Playbook,
+    Script
   },
   data() {
     return {
-      activeMenu: 'Adhoc',
+      activeMenu: ['Adhoc', 'Playbook', 'Script'].includes(this.$route.query.tab)
+        ? this.$route.query.tab
+        : 'Adhoc',
       submenu: [
         {
           title: this.$t('AdhocManage'),
@@ -29,6 +33,14 @@ export default {
           title: this.$t('PlaybookManage'),
           name: 'Playbook',
           hidden: () => !this.$hasPerm('ops.view_playbook')
+        },
+        {
+          // XPAM Automation: scripts (licensed feature)
+          title: this.$t('Scripts'),
+          name: 'Script',
+          hidden: () =>
+            !this.$hasPerm('ops.view_script') ||
+            !this.$store.state.settings.publicSettings?.HAS_AUTOMATION_LICENSE
         }
       ]
     }

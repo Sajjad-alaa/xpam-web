@@ -97,7 +97,11 @@ export default {
         icon: 'task-center',
         permissions: [],
         hidden: () => {
-          return !store.getters.publicSettings['SECURITY_COMMAND_EXECUTION']
+          // XPAM: Automation is a licensed feature (file transfer is not: it has its own menu)
+          return (
+            !store.getters.publicSettings['SECURITY_COMMAND_EXECUTION'] ||
+            !store.getters.publicSettings['HAS_AUTOMATION_LICENSE']
+          )
         }
       },
       children: [
@@ -175,7 +179,7 @@ export default {
           meta: {
             title: i18n.t('TemplateManagement'),
             icon: 'template',
-            permissions: ['ops.view_adhoc|ops.view_playbook']
+            permissions: ['ops.view_adhoc|ops.view_playbook|ops.view_script']
           }
         },
         {
@@ -186,6 +190,51 @@ export default {
             title: i18n.t('ExecutionHistory'),
             icon: 'history',
             permissions: ['ops.view_jobexecution']
+          }
+        },
+        {
+          // XPAM Automation: scripts and the result of every server of a run
+          path: 'scripts/create',
+          name: 'ScriptCreate',
+          hidden: true,
+          component: () => import('@/views/ops/Script/ScriptCreateUpdate.vue'),
+          meta: {
+            title: i18n.t('ScriptCreate'),
+            permissions: ['ops.add_script'],
+            activeMenu: '/workbench/ops/templates'
+          }
+        },
+        {
+          path: 'scripts/:id/update',
+          name: 'ScriptUpdate',
+          hidden: true,
+          component: () => import('@/views/ops/Script/ScriptCreateUpdate.vue'),
+          meta: {
+            title: i18n.t('ScriptUpdate'),
+            permissions: ['ops.change_script'],
+            activeMenu: '/workbench/ops/templates'
+          }
+        },
+        {
+          path: 'scripts/:id/run',
+          name: 'ScriptRun',
+          hidden: true,
+          component: () => import('@/views/ops/Script/ScriptRun.vue'),
+          meta: {
+            title: i18n.t('ScriptRun'),
+            permissions: ['ops.add_job'],
+            activeMenu: '/workbench/ops/templates'
+          }
+        },
+        {
+          path: 'executions/:id/servers',
+          name: 'RunResults',
+          hidden: true,
+          component: () => import('@/views/ops/Script/RunResults.vue'),
+          meta: {
+            title: i18n.t('RunResults'),
+            permissions: ['ops.view_jobexecution'],
+            activeMenu: '/workbench/ops/executions'
           }
         },
         {
