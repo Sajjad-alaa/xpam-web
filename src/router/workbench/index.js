@@ -216,6 +216,50 @@ export default {
           }
         },
         {
+          path: 'scripts/:id/schedule',
+          name: 'ScriptSchedule',
+          hidden: true,
+          component: () => import('@/views/ops/Script/ScriptRun.vue'),
+          meta: {
+            title: i18n.t('Schedule'),
+            permissions: ['ops.add_job'],
+            activeMenu: '/workbench/ops/templates'
+          }
+        },
+        {
+          path: 'library/:id/run',
+          name: 'LibraryRun',
+          hidden: true,
+          component: () => import('@/views/ops/Script/ScriptRun.vue'),
+          meta: {
+            title: i18n.t('Run'),
+            permissions: ['ops.add_job'],
+            activeMenu: '/workbench/ops/templates'
+          }
+        },
+        {
+          path: 'library/:id/schedule',
+          name: 'LibrarySchedule',
+          hidden: true,
+          component: () => import('@/views/ops/Script/ScriptRun.vue'),
+          meta: {
+            title: i18n.t('Schedule'),
+            permissions: ['ops.add_job'],
+            activeMenu: '/workbench/ops/templates'
+          }
+        },
+        {
+          path: 'triggers/create',
+          name: 'TriggerCreate',
+          hidden: true,
+          component: () => import('@/views/ops/Script/TriggerCreate.vue'),
+          meta: {
+            title: i18n.t('CreateTrigger'),
+            permissions: ['ops.add_automationtrigger'],
+            activeMenu: '/workbench/ops/templates'
+          }
+        },
+        {
           path: 'scripts/:id/run',
           name: 'ScriptRun',
           hidden: true,

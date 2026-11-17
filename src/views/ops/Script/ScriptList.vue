@@ -90,6 +90,14 @@ export default {
                     this.$router.push({ name: 'ScriptRun', params: { id: row.id } })
                 },
                 {
+                  name: 'schedule',
+                  title: this.$t('Schedule'),
+                  has: ({ row }) => row.is_approved,
+                  can: () => this.$hasPerm('ops.add_job'),
+                  callback: ({ row }) =>
+                    this.$router.push({ name: 'ScriptSchedule', params: { id: row.id } })
+                },
+                {
                   name: 'submit',
                   title: this.$t('SubmitForApproval'),
                   has: ({ row }) => row.is_mine && ['draft', 'rejected'].includes(row.state?.value),
